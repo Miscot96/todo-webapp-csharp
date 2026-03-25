@@ -1,0 +1,85 @@
+﻿@model List<ToDoWebApp.Models.TaskItem>
+
+@{
+    ViewData["Title"] = "To-Do List";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">To-Do List</h1>
+
+    <form asp-action="Add" method="post" class="d-flex gap-2 mb-4">
+        <input type="text" name="description" class="form-control" placeholder="Enter a task" required />
+        <button type="submit" class="btn btn-primary">Add Task</button>
+    </form>
+
+    @if (Model.Count == 0)
+    {
+        <p class="text-muted">No tasks yet.</p>
+    }
+    else
+    {
+        <ul class="list-group">
+            @foreach (var task in Model)
+            {
+                <li class="list-group-item">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div>
+                            @if (task.IsComplete)
+                            {
+                                <span style="text-decoration: line-through;">@task.Description</span>
+                            }
+                            else
+                            {
+                                <span>@task.Description</span>
+                            }
+                            <br />
+                            <small class="text-muted">
+                                Created: @task.CreatedAt.ToString("g")
+                            </small>
+
+                            @if (task.UpdatedAt != null)
+                            {
+                                <br />
+                                <small class="text-muted">
+                                    Edited: @task.UpdatedAt.Value.ToString("g")
+                                </small>
+                            }
+
+                            @if (task.CompletedAt != null)
+                            {
+                                <br />
+                                <small class="text-muted">
+                                    Completed: @task.CompletedAt.Value.ToString("g")
+                                </small>
+                            }
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            @if (!task.IsComplete)
+                            {
+                                <form asp-action="Complete" method="post">
+                                    <input type="hidden" name="id" value="@task.Id" />
+                                    <button type="submit" class="btn btn-success btn-sm">Complete</button>
+                                </form>
+                            }
+
+                            <form asp-action="Delete" method="post">
+                                <input type="hidden" name="id" value="@task.Id" />
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    @if (!task.IsComplete)
+                    {
+                        <form asp-action="Edit" method="post" class="d-flex gap-2">
+                            <input type="hidden" name="id" value="@task.Id" />
+                            <input type="text" name="description" class="form-control form-control-sm" placeholder="Edit task" />
+                            <button type="submit" class="btn btn-secondary btn-sm">Edit</button>
+                        </form>
+                    }
+                </li>
+            }
+        </ul>
+    }
+</div>
