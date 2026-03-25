@@ -2,14 +2,20 @@
 
 A simple web-based ToDo application built with ASP.NET Core MVC.
 
+This project demonstrates:
+- MVC architecture
+- CRUD operations
+- Data persistence (JSON)
+- Task lifecycle tracking (created, edited, completed)
+
 ## Features
-- Add tasks
-- Edit tasks
-- Complete tasks
-- Delete tasks
+- Add, edit, complete, and delete tasks
 - Prevent editing completed tasks
-- Timestamps for created, edited, and completed tasks
-- Data persistence using JSON
+- Track timestamps:
+  - Created
+  - Last edited
+  - Completed
+- Data saved locally in JSON
 
 ## Technologies
 - C#
